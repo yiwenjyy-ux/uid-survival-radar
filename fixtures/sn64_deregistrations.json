@@ -1,0 +1,26 @@
+{
+ "schema_version": 1,
+ "netuid": 64,
+ "window": "7d",
+ "observed_at": "2026-12-04T16:25:12.000Z",
+ "distinct_deregistered_hotkeys": 1,
+ "deregistrations": 1,
+ "deregistrations_per_hotkey": 1,
+ "derivation": {
+  "method": "uid-reuse",
+  "lookback_days": 30,
+  "window_registrations": 8111,
+  "unattributed_registrations": 566,
+  "is_lower_bound": true
+ },
+ "events": [
+  {
+   "uid": 105,
+   "hotkey": "5Ek5RajKWP9i3jf4t57Zg5AgNCNn7qF3zMSndTsqMdXFh1rc",
+   "replaced_by_hotkey": "5Ges6isEAtXKpTvj8piyXvzWoVr9u1j7dHnV2HUdxp8ZXuYJ",
+   "block_number": 9649778,
+   "observed_at": "2026-12-04T16:25:12.000Z",
+   "tenure_blocks": 1740959
+  }
+ ]
+}

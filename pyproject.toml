@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uid-survival-radar"
+version = "0.1.0"
+description = "Deregistration-risk early warning for Bittensor miners: pruning-queue position, immunity countdown, safety margin, what-if and registration-cost timing. Read-only, no wallet, no signing."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+uid-radar = "uid_radar.cli:main"
+radar = "uid_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

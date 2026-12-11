@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UID Survival Radar - dashboard</title>
+<!--
+  Single static page: zero build, zero CDN, no external assets.
+  Data order: ./data.json (from `uid-radar export`) ->
+  ../fixtures/sn64_snapshot.json (demo fixture) -> embedded sample below.
+  Works from file:// : if fetch is blocked, the embedded sample renders
+  and the file picker can load a data.json by hand.
+-->
+<style>
+  :root {
+    --bg: #0e1116; --panel: #161b23; --panel-2: #1c232f; --line: #2a3342;
+    --text: #e6ebf2; --muted: #93a1b5; --accent: #4da3ff;
+    --critical: #e5484d; --danger: #f0762b; --watch: #e8c832;
+    --safe: #3fb96f; --immune: #4da3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline;
+           justify-content: space-between; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: .2px; }
+  h1 .radar { color: var(--accent); }
+  .sub { color: var(--muted); margin-top: 4px; max-width: 640px; }
+  .source { color: var(--muted); font-size: 13px; text-align: right; }
+  .source label { color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .source input { display: none; }
+  .grid { display: grid; gap: 14px; margin-top: 22px;
+          grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line);
+          border-radius: 10px; padding: 16px 18px; }
+  .card .k { color: var(--muted); font-size: 12px; text-transform: uppercase;
+             letter-spacing: .8px; }
+  .card .v { font-size: 26px; font-weight: 650; margin-top: 2px; }
+  .card .note { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  section { margin-top: 30px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  h2 .hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .tablewrap { overflow-x: auto; background: var(--panel);
+               border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 9px 14px; text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase;
+       letter-spacing: .6px; border-bottom: 1px solid var(--line); }
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 13px; color: var(--muted); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px;
+           font-size: 12px; font-weight: 700; color: #0e1116; }
+  .badge.CRITICAL { background: var(--critical); color: #fff; }
+  .badge.DANGER { background: var(--danger); }
+  .badge.WATCH { background: var(--watch); }
+  .badge.SAFE { background: var(--safe); }
+  .badge.IMMUNE { background: var(--immune); }
+  .advice { background: var(--panel-2); border-left: 3px solid var(--accent);
+            border-radius: 6px; padding: 12px 16px; margin-top: 14px; }
+  .empty { color: var(--muted); padding: 18px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 36px;
+           border-top: 1px solid var(--line); padding-top: 14px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  svg.spark { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>UID Survival <span class="radar">Radar</span></h1>
+      <div class="sub">Deregistration-risk view for Bittensor miners: who gets
+        pruned next when a new burned registration lands on a full subnet.</div>
+    </div>
+    <div class="source">
+      <div id="source">loading...</div>
+      <label for="picker">load a data.json file</label>
+      <input id="picker" type="file" accept=".json,application/json">
+    </div>
+  </header>
+
+  <div class="grid" id="stats"></div>
+
+  <section>
+    <h2>Danger zone <span class="hint">most at risk first - eligible neurons
+      ranked by incentive, lowest first</span></h2>
+    <div class="tablewrap" id="danger"></div>
+  </section>
+
+  <section>
+    <h2>Registration burn <span class="hint">what a new UID costs right now,
+      and whether waiting helps</span></h2>
+    <div id="burn"></div>
+  </section>
+
+  <section>
+    <h2>Immunity countdowns <span class="hint">new UIDs that become
+      prunable soonest (12s/block assumed)</span></h2>
+    <div class="tablewrap" id="immunity"></div>
+  </section>
+
+  <footer id="assumptions"></footer>
+</div>
+
+<script>
+"use strict";
+
+/* Embedded sample in `uid-radar export` shape. Rendered only when both
+   fetches fail (typical under file://), so the page never opens blank.
+   Hotkeys are truncated placeholders, not real accounts. */
+var SAMPLE = {
+  source: "embedded sample (run `uid-radar export` for live data)",
+  netuid: 64, block_number: 6123456, captured_at: "sample",
+  burn_tao: 0.4123,
+  burn_window: { current: 0.4123, min_7d: 0.31, median_7d: 0.45,
+    max_7d: 0.92, percentile_of_current: 38.0, trend: "falling",
+    advice: "Burn is below its 7d median and falling; registering now is reasonable, waiting may save a little." },
+  burn_points: [0.92, 0.81, 0.74, 0.66, 0.58, 0.52, 0.47, 0.44, 0.4123]
+    .map(function (v, i) { return { observed_at: "sample-" + i, burn_tao: v }; }),
+  pressure: { neuron_count: 256, max_uids: 256, is_full: true,
+    zero_incentive_eligible: 41, immune_count: 9,
+    churn_note: "Subnet is full: every new registration prunes one eligible UID." },
+  danger_zone: [
+    { uid: 201, level: "CRITICAL", incentive: 0, incentive_rank_from_bottom: 1,
+      eligible_count: 238, safety_margin: -0.000412, immunity_blocks_left: 0,
+      percentile: 0.4, hotkey: "5SampleHotkeyA...x1" },
+    { uid: 87, level: "CRITICAL", incentive: 0, incentive_rank_from_bottom: 2,
+      eligible_count: 238, safety_margin: -0.000412, immunity_blocks_left: 0,
+      percentile: 0.8, hotkey: "5SampleHotkeyB...x2" },
+    { uid: 154, level: "CRITICAL", incentive: 0.000031,
+      incentive_rank_from_bottom: 3, eligible_count: 238,
+      safety_margin: -0.000381, immunity_blocks_left: 0, percentile: 1.3,
+      hotkey: "5SampleHotkeyC...x3" },
+    { uid: 42, level: "DANGER", incentive: 0.000118,
+      incentive_rank_from_bottom: 7, eligible_count: 238,
+      safety_margin: -0.000294, immunity_blocks_left: 0, percentile: 2.9,
+      hotkey: "5SampleHotkeyD...x4" },
+    { uid: 123, level: "DANGER", incentive: 0.000266,
+      incentive_rank_from_bottom: 12, eligible_count: 238,
+      safety_margin: -0.000146, immunity_blocks_left: 0, percentile: 5.0,
+      hotkey: "5SampleHotkeyE...x5" },
+    { uid: 230, level: "DANGER", incentive: 0.000398,
+      incentive_rank_from_bottom: 16, eligible_count: 238,
+      safety_margin: -0.000014, immunity_blocks_left: 0, percentile: 6.7,
+      hotkey: "5SampleHotkeyF...x6" }
+  ],
+  immunity_watch: [
+    { uid: 17, hotkey: "5SampleHotkeyG...x7", incentive: 0.000204,
+      immunity_blocks_left: 312, immunity_eta_hours: 1.04 },
+    { uid: 99, hotkey: "5SampleHotkeyH...x8", incentive: 0.001102,
+      immunity_blocks_left: 5400, immunity_eta_hours: 18.0 },
+    { uid: 240, hotkey: "5SampleHotkeyI...x9", incentive: 0,
+      immunity_blocks_left: 21600, immunity_eta_hours: 72.0 }
+  ],
+  assumptions: "Sample data. Mechanism model: a full subnet prunes the eligible " +
+    "neuron (not immune, not the burn UID) with the lowest incentive when a new " +
+    "burned registration arrives; ties at zero incentive break by registration " +
+    "age, oldest first. Block time 12s."
+};
+
+function esc(value) {
+  return String(value == null ? "-" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function num(value, digits) {
+  if (value == null || isNaN(Number(value))) return "-";
+  return Number(value).toLocaleString("en-US",
+    { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+function sci(value) {
+  if (value == null || isNaN(Number(value))) return "-";
+  return Number(value).toPrecision(4).replace(/\.?0+$/, "");
+}
+function shortKey(hotkey) {
+  var text = String(hotkey || "-");
+  return text.length > 20 ? text.slice(0, 10) + "..." + text.slice(-6) : text;
+}
+function badge(level) {
+  var lv = String(level || "SAFE").toUpperCase();
+  return '<span class="badge ' + esc(lv) + '">' + esc(lv) + "</span>";
+}
+
+/* Accept both shapes: `uid-radar export` output, and a raw snapshot fixture
+   ({netuid, block_number, neurons, hyperparams, burn_tao}). For a fixture we
+   derive a simplified danger zone client-side: eligible = not immune, not
+   the burn UID; sort by incentive ascending (ties: oldest registration). */
+function normalize(raw, sourceLabel) {
+  if (raw && Array.isArray(raw.danger_zone)) {
+    raw.source = raw.source || sourceLabel;
+    return raw;
+  }
+  var snap = (raw && raw.data && raw.data.neurons) ? raw.data : raw;
+  if (!snap || !Array.isArray(snap.neurons)) return null;
+  var hp = snap.hyperparams || {};
+  var block = snap.block_number || 0;
+  var immunityPeriod = hp.immunity_period || 0;
+  function immunityLeft(n) {
+    if (n.registered_at_block == null) return n.is_immunity_period ? 1 : 0;
+    return Math.max(0, n.registered_at_block + immunityPeriod - block);
+  }
+  var eligible = snap.neurons.filter(function (n) {
+    return !n.is_burn_uid && immunityLeft(n) === 0;
+  }).sort(function (a, b) {
+    if ((a.incentive || 0) !== (b.incentive || 0))
+      return (a.incentive || 0) - (b.incentive || 0);
+    return (a.registered_at_block || 0) - (b.registered_at_block || 0);
+  });
+  var zoneSize = 16;
+  var dangerLine = eligible.length > zoneSize
+    ? (eligible[zoneSize].incentive || 0) : 0;
+  var danger = eligible.slice(0, zoneSize).map(function (n, i) {
+    return {
+      uid: n.uid, hotkey: n.hotkey, incentive: n.incentive || 0,
+      level: i < 3 ? "CRITICAL" : "DANGER",
+      incentive_rank_from_bottom: i + 1, eligible_count: eligible.length,
+      safety_margin: (n.incentive || 0) - dangerLine,
+      immunity_blocks_left: 0,
+      percentile: eligible.length ? (i + 1) / eligible.length * 100 : 0
+    };
+  });
+  var immunity = snap.neurons
+    .map(function (n) {
+      var left = immunityLeft(n);
+      return { uid: n.uid, hotkey: n.hotkey, incentive: n.incentive || 0,
+        immunity_blocks_left: left,
+        immunity_eta_hours: Math.round(left * 12 / 36) / 100 };
+    })
+    .filter(function (n) { return n.immunity_blocks_left > 0; })
+    .sort(function (a, b) { return a.immunity_blocks_left - b.immunity_blocks_left; })
+    .slice(0, 32);
+  return {
+    source: sourceLabel, netuid: snap.netuid, block_number: block,
+    captured_at: snap.captured_at, burn_tao: snap.burn_tao,
+    burn_window: null, burn_points: [],
+    pressure: { neuron_count: snap.neurons.length, max_uids: 256,
+      is_full: snap.neurons.length >= 256,
+      zero_incentive_eligible: eligible.filter(function (n) {
+        return !(n.incentive > 0); }).length,
+      immune_count: immunity.length, churn_note: "" },
+    danger_zone: danger, immunity_watch: immunity,
+    assumptions: "Derived in-browser from a snapshot fixture with the same " +
+      "simplified model as the CLI (eligible = not immune, not burn UID; " +
+      "lowest incentive pruned first; 12s/block)."
+  };
+}
+
+function sparkline(points) {
+  var values = (points || []).map(function (p) { return Number(p.burn_tao); })
+    .filter(function (v) { return !isNaN(v); });
+  if (values.length < 2) return "";
+  var w = 520, h = 64, pad = 4;
+  var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+  var span = (max - min) || 1;
+  var coords = values.map(function (v, i) {
+    var x = pad + i * (w - 2 * pad) / (values.length - 1);
+    var y = h - pad - (v - min) / span * (h - 2 * pad);
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  return '<svg class="spark" width="' + w + '" height="' + h +
+    '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="burn history">' +
+    '<polyline fill="none" stroke="#4da3ff" stroke-width="2" points="' +
+    coords + '"/></svg>';
+}
+
+function render(data) {
+  document.getElementById("source").textContent =
+    "data: " + (data.source || "export") +
+    (data.generated_at ? " - " + data.generated_at : "");
+  var p = data.pressure || {};
+  var stats = [
+    ["Subnet", "SN" + esc(data.netuid),
+     "block " + num(data.block_number, 0) +
+       (data.captured_at ? " - " + esc(data.captured_at) : "")],
+    ["Neurons", num(p.neuron_count, 0) + " / " + num(p.max_uids, 0),
+     p.is_full ? "full - new registrations prune" : "not full"],
+    ["Burn now", num(data.burn_tao, 4) + " TAO",
+     data.burn_window ? "trend: " + esc(data.burn_window.trend || "-") : ""],
+    ["At risk", num((data.danger_zone || []).length, 0) + " UIDs",
+     num(p.zero_incentive_eligible, 0) + " zero-incentive eligible, " +
+       num(p.immune_count, 0) + " immune"]
+  ];
+  document.getElementById("stats").innerHTML = stats.map(function (s) {
+    return '<div class="card"><div class="k">' + esc(s[0]) +
+      '</div><div class="v">' + s[1] + '</div><div class="note">' +
+      esc(s[2]) + "</div></div>";
+  }).join("");
+
+  var danger = data.danger_zone || [];
+  document.getElementById("danger").innerHTML = danger.length
+    ? "<table><thead><tr><th>#</th><th>UID</th><th>Level</th>" +
+      '<th class="num">Incentive</th><th class="num">Rank from bottom</th>' +
+      '<th class="num">Safety margin</th><th class="num">Percentile</th>' +
+      "<th>Hotkey</th></tr></thead><tbody>" +
+      danger.map(function (r, i) {
+        return "<tr><td>" + (i + 1) + "</td><td>" + esc(r.uid) + "</td><td>" +
+          badge(r.level) + '</td><td class="num">' + sci(r.incentive) +
+          '</td><td class="num">#' + esc(r.incentive_rank_from_bottom) +
+          " / " + esc(r.eligible_count) + '</td><td class="num">' +
+          sci(r.safety_margin) + '</td><td class="num">' +
+          num(r.percentile, 1) + '</td><td class="mono">' +
+          esc(shortKey(r.hotkey)) + "</td></tr>";
+      }).join("") + "</tbody></table>"
+    : '<div class="empty">No danger-zone data in this snapshot.</div>';
+
+  var w = data.burn_window;
+  document.getElementById("burn").innerHTML =
+    '<div class="card"><div class="k">Current burn</div><div class="v">' +
+    num(data.burn_tao, 4) + ' TAO</div>' +
+    (w ? '<div class="note">7d min ' + num(w.min_7d, 4) + " - median " +
+      num(w.median_7d, 4) + " - max " + num(w.max_7d, 4) +
+      " TAO; current sits at percentile " +
+      num(w.percentile_of_current, 1) + " of the window</div>"
+      : '<div class="note">No burn-history window in this data. ' +
+        "Run <code>uid-radar cost --netuid " + esc(data.netuid) +
+        "</code> for timing advice.</div>") +
+    sparkline(data.burn_points) + "</div>" +
+    (w && w.advice ? '<div class="advice">' + esc(w.advice) + "</div>" : "") +
+    (p.churn_note ? '<div class="advice">' + esc(p.churn_note) + "</div>" : "");
+
+  var immunity = data.immunity_watch || [];
+  document.getElementById("immunity").innerHTML = immunity.length
+    ? "<table><thead><tr><th>UID</th>" +
+      '<th class="num">Incentive</th><th class="num">Blocks left</th>' +
+      '<th class="num">ETA (hours)</th><th>Hotkey</th></tr></thead><tbody>' +
+      immunity.map(function (n) {
+        return "<tr><td>" + esc(n.uid) + '</td><td class="num">' +
+          sci(n.incentive) + '</td><td class="num">' +
+          num(n.immunity_blocks_left, 0) + '</td><td class="num">' +
+          num(n.immunity_eta_hours, 1) + '</td><td class="mono">' +
+          esc(shortKey(n.hotkey)) + "</td></tr>";
+      }).join("") + "</tbody></table>"
+    : '<div class="empty">No UIDs currently in their immunity period.</div>';
+
+  document.getElementById("assumptions").textContent =
+    data.assumptions ||
+    "Model: a full subnet prunes the eligible neuron (not immune, not the " +
+    "burn UID) with the lowest incentive on a new burned registration; " +
+    "block time 12s. Refresh with: uid-radar export --netuid " +
+    data.netuid + " --out web/data.json";
+}
+
+function tryFetch(url, label) {
+  return fetch(url, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error(url + " -> HTTP " + res.status);
+    return res.json();
+  }).then(function (raw) {
+    var data = normalize(raw, label);
+    if (!data) throw new Error(url + ": unrecognised shape");
+    return data;
+  });
+}
+
+tryFetch("data.json", "web/data.json (uid-radar export)")
+  .catch(function () {
+    return tryFetch("../fixtures/sn64_snapshot.json",
+      "fixtures/sn64_snapshot.json (demo fixture)");
+  })
+  .then(render)
+  .catch(function () { render(SAMPLE); });
+
+document.getElementById("picker").addEventListener("change", function (event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  file.text().then(function (text) {
+    var data = normalize(JSON.parse(text), file.name + " (loaded by hand)");
+    if (data) render(data);
+    else document.getElementById("source").textContent =
+      "could not parse " + file.name + " as radar data";
+  }).catch(function (err) {
+    document.getElementById("source").textContent =
+      "could not load " + file.name + ": " + err.message;
+  });
+});
+</script>
+</body>
+</html>

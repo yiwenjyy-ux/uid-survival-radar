@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "netuid": 19,
+ "window": "7d",
+ "observed_at": null,
+ "distinct_deregistered_hotkeys": 0,
+ "deregistrations": 0,
+ "deregistrations_per_hotkey": null,
+ "derivation": {
+  "method": "uid-reuse",
+  "lookback_days": 30,
+  "window_registrations": 8111,
+  "unattributed_registrations": 566,
+  "is_lower_bound": true
+ },
+ "events": []
+}

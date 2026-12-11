@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "netuid": 19,
+ "window": "7d",
+ "point_count": 8,
+ "current_burn_tao": 0.999999999,
+ "change_tao": 0,
+ "change_pct": 0,
+ "points": [
+  {
+   "observed_at": "2026-12-11T09:12:48.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-10T21:37:48.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-09T21:38:48.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-08T21:38:24.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-07T21:38:12.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-06T21:39:36.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-05T21:36:24.000Z",
+   "burn_tao": 0.999999999
+  },
+  {
+   "observed_at": "2026-12-04T21:39:24.000Z",
+   "burn_tao": 0.999999999
+  }
+ ]
+}

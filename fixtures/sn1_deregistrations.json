@@ -1,0 +1,306 @@
+{
+ "schema_version": 1,
+ "netuid": 1,
+ "window": "7d",
+ "observed_at": "2026-12-11T07:24:24.000Z",
+ "distinct_deregistered_hotkeys": 36,
+ "deregistrations": 36,
+ "deregistrations_per_hotkey": 1,
+ "derivation": {
+  "method": "uid-reuse",
+  "lookback_days": 30,
+  "window_registrations": 8111,
+  "unattributed_registrations": 566,
+  "is_lower_bound": true
+ },
+ "events": [
+  {
+   "uid": 212,
+   "hotkey": "5H3ZmTZQkNHqWsfq8RJpdVMRDSebPp43C4EBYLtQdvyVeegp",
+   "replaced_by_hotkey": "5Hdj6X9gsrvZW2yjC3FQYcB3aA4ZuHoPpYtNgDe6cFHPPghr",
+   "block_number": 9697471,
+   "observed_at": "2026-12-11T07:24:24.000Z",
+   "tenure_blocks": 267153
+  },
+  {
+   "uid": 189,
+   "hotkey": "5EP7ZFLRvZkFh5BKoMFfCxVGM7Uhr12r7R3Ub5a8sdMHsXmS",
+   "replaced_by_hotkey": "5Hh7phhfsh4WTZSzGPgUy7gPqk7itF1gR3aiLzHw94iP2Pqo",
+   "block_number": 9692684,
+   "observed_at": "2026-12-10T15:27:00.000Z",
+   "tenure_blocks": 262115
+  },
+  {
+   "uid": 85,
+   "hotkey": "5CVGegxozECN5f1DAsUvZkFQKkqD5AMoGgA11hDjZ59CeU2x",
+   "replaced_by_hotkey": "5Gc41YwvBKLvRwTNLdsuHfkozoZyFau7yJ95qLtMgXqY7MMJ",
+   "block_number": 9689930,
+   "observed_at": "2026-12-10T06:16:12.000Z",
+   "tenure_blocks": 260276
+  },
+  {
+   "uid": 123,
+   "hotkey": "5F9WnMnfhewij1JgyDgyBQsDykbymLpVHCZbrPEFzjnY316d",
+   "replaced_by_hotkey": "5C55GuoebMC29jZPrBrhXUpZvVnNfQkpKPs18AfcAePMpRSx",
+   "block_number": 9685630,
+   "observed_at": "2026-12-09T15:56:12.000Z",
+   "tenure_blocks": 256177
+  },
+  {
+   "uid": 53,
+   "hotkey": "5C55GuoebMC29jZPrBrhXUpZvVnNfQkpKPs18AfcAePMpRSx",
+   "replaced_by_hotkey": "5GTZVZSHR86ioTjE3rVPHEFbjuVy2rJBsaDANcd6dKD3jd3U",
+   "block_number": 9685450,
+   "observed_at": "2026-12-09T15:20:12.000Z",
+   "tenure_blocks": 258271
+  },
+  {
+   "uid": 222,
+   "hotkey": "5Hh7phhfsh4WTZSzGPgUy7gPqk7itF1gR3aiLzHw94iP2Pqo",
+   "replaced_by_hotkey": "5DHd1eW4BDe28fkhNoZjgkSkXmeFN3zCEeTT9eNSEDrforvc",
+   "block_number": 9685314,
+   "observed_at": "2026-12-09T14:53:00.000Z",
+   "tenure_blocks": 259260
+  },
+  {
+   "uid": 108,
+   "hotkey": "5EeqYQ4uUDcKoNxDvP2G1L8rq76FnEvMsaUrnnShYkJstJeH",
+   "replaced_by_hotkey": "5Ff6T8WZN5M9FfQrw9wNq41oQveGye4ghmfUYvntAPppjENd",
+   "block_number": 9685164,
+   "observed_at": "2026-12-09T14:23:00.000Z",
+   "tenure_blocks": 260082
+  },
+  {
+   "uid": 94,
+   "hotkey": "5Et4MaGmwfJvpcJNj5cRNJnB6tL3i2ftnUVC3P78unZiskNJ",
+   "replaced_by_hotkey": "5D4dXdVX5BtK5AN3JfP6vGxcefZVyAL376jmjMq8cBHu52Jf",
+   "block_number": 9685084,
+   "observed_at": "2026-12-09T14:07:00.000Z",
+   "tenure_blocks": 260350
+  },
+  {
+   "uid": 48,
+   "hotkey": "5GuWkzqJEye9LngFQdo96Mmhi5KknoS8zfrpo8bxjhhfe44E",
+   "replaced_by_hotkey": "5EWoPF8rQUyNrAFn4Exme81uygtgKs3woBQeGNFAAMTPURFE",
+   "block_number": 9684904,
+   "observed_at": "2026-12-09T13:31:00.000Z",
+   "tenure_blocks": 264285
+  },
+  {
+   "uid": 247,
+   "hotkey": "5Cvv4JPi54k8FS61k9fWqUxrrFnavpZtq2wLfr1RXVupQnrU",
+   "replaced_by_hotkey": "5C8SBFvrxnPRBHGH5tE5yVTrLABWRBMGFt1L3JmvSuGaG55U",
+   "block_number": 9684770,
+   "observed_at": "2026-12-09T13:04:12.000Z",
+   "tenure_blocks": 264621
+  },
+  {
+   "uid": 24,
+   "hotkey": "5DCvazLJduTPDnvV8GpeSCb5jwt8qGQx8ombfezRC8XADMMZ",
+   "replaced_by_hotkey": "5Ca1FSuNk1LY5LGRGwDyNffVCmaHYjfgqGXdS7Vn3neS8hSM",
+   "block_number": 9684608,
+   "observed_at": "2026-12-09T12:31:48.000Z",
+   "tenure_blocks": 264739
+  },
+  {
+   "uid": 255,
+   "hotkey": "5FH3YYj7ePc9JDxHJqkAXAXuS3H4rLaWvy9G9gNDjDCdu2dy",
+   "replaced_by_hotkey": "5G684mZWVgLbeLbjoqEbBrHWMDvvSJtAo92fU2DcSu6YfFKc",
+   "block_number": 9684532,
+   "observed_at": "2026-12-09T12:16:36.000Z",
+   "tenure_blocks": 273151
+  },
+  {
+   "uid": 232,
+   "hotkey": "5CUdHzuta1qMmTY3fqA7qNj7WJJ4qHEitJRbhqQHPZUcWoK9",
+   "replaced_by_hotkey": "5EUV1WkfWMdpfwNmzZJutbDGhShos3bNgFqabXZUyqJQFL7z",
+   "block_number": 9684389,
+   "observed_at": "2026-12-09T11:48:00.000Z",
+   "tenure_blocks": 273019
+  },
+  {
+   "uid": 126,
+   "hotkey": "5HW8Zn68xyXpeiJkodMdx5YhhJC6hTYZPNc7vX1ft9cNALwr",
+   "replaced_by_hotkey": "5E1kd89ica6QSXD6wBd2RXvA6HKvFfq5U9B6EgvCN7RVoqu9",
+   "block_number": 9682953,
+   "observed_at": "2026-12-09T07:00:48.000Z",
+   "tenure_blocks": 275250
+  },
+  {
+   "uid": 165,
+   "hotkey": "5DfnPRTE9KkmzdRjwGG4znMsw4ZoRMfC6JyKHnbDGCn6sjX5",
+   "replaced_by_hotkey": "5CaZBxxANzUEkzHKwSYg31wAEotJyRzkRXNREDCf2mYYowJQ",
+   "block_number": 9682756,
+   "observed_at": "2026-12-09T06:21:24.000Z",
+   "tenure_blocks": 275819
+  },
+  {
+   "uid": 46,
+   "hotkey": "5F9LV1HvJWk7phy321HuAD5jDZ7CTpL2CcmY3Nx5oNtAs15L",
+   "replaced_by_hotkey": "5DXLPPoohAW8jFWKUcatmZMDdJT6mWoz28Ms2oE47jTUk8o1",
+   "block_number": 9682701,
+   "observed_at": "2026-12-09T06:10:24.000Z",
+   "tenure_blocks": 275770
+  },
+  {
+   "uid": 92,
+   "hotkey": "5GYgo21pRmQihuX3R5WzQKG757FW6JXfBr7r4LNyHVc6vMoi",
+   "replaced_by_hotkey": "5CfjTec5SDgSTDUhaQtuePNNtMpuQRP1Y8WBUgGrrveWtFCo",
+   "block_number": 9682349,
+   "observed_at": "2026-12-09T05:00:00.000Z",
+   "tenure_blocks": 276028
+  },
+  {
+   "uid": 116,
+   "hotkey": "5HQHje1WNam48RcB1B4gDoxaun2wSA2ontafL2mRoo9xAkxd",
+   "replaced_by_hotkey": "5E9dmUPLWtTWsdxSvqLfcyH4QtAkokmFDMCps4Hdt8KeLhGx",
+   "block_number": 9682348,
+   "observed_at": "2026-12-09T04:59:48.000Z",
+   "tenure_blocks": 276029
+  },
+  {
+   "uid": 29,
+   "hotkey": "5DnfFAJoSe86wKUXG8FYLrzcitWc7vzBpDXuNxifD7eT6bsG",
+   "replaced_by_hotkey": "5GQwhh6m9unw7FC7cGrxYURZjXQvWyQmeaC25wWrwPYF77M5",
+   "block_number": 9682340,
+   "observed_at": "2026-12-09T04:58:12.000Z",
+   "tenure_blocks": 276626
+  },
+  {
+   "uid": 150,
+   "hotkey": "5GpnPGNoy5ZtSjMDq8Vh3ipjHZ41SyQzaEAWSBNut1ys7tQK",
+   "replaced_by_hotkey": "5Ck8SpB5uYMbi5f8ik7r8qm5ftVopuScRDpr24LCFdvQYTSU",
+   "block_number": 9678411,
+   "observed_at": "2026-12-08T15:52:24.000Z",
+   "tenure_blocks": 272699
+  },
+  {
+   "uid": 198,
+   "hotkey": "5FHmLkL3QsmgFnmgoJohhAtUacvsw1df5ZFWLEEzU3tPJj9A",
+   "replaced_by_hotkey": "5EHXuMXC4M55HPcGxfzx2G5NUmjBjr6yfACPzVzXRb42KMve",
+   "block_number": 9677974,
+   "observed_at": "2026-12-08T14:25:00.000Z",
+   "tenure_blocks": 272339
+  },
+  {
+   "uid": 224,
+   "hotkey": "5GYbTkMQCncpweA8HoncsxvvG8SVX7RWncNtfwkvJeRZuiRj",
+   "replaced_by_hotkey": "5Gq4egNx7jedibB64UyEov4cDdDSdqzeEZ4jvAfPpX5vvpmz",
+   "block_number": 9673508,
+   "observed_at": "2026-12-07T23:31:48.000Z",
+   "tenure_blocks": 268269
+  },
+  {
+   "uid": 204,
+   "hotkey": "5ELQGQHon66iaziBfDNtqnF8LyXn3vZfYqFQbrG7P9Cw4QPc",
+   "replaced_by_hotkey": "5GKeNQNVaUNq5gMp3FuQ9xEQi6CGQQiFqSsrku1tdVpdEdkr",
+   "block_number": 9664198,
+   "observed_at": "2026-12-06T16:29:24.000Z",
+   "tenure_blocks": 259182
+  },
+  {
+   "uid": 50,
+   "hotkey": "5H1QMA4pYqqP55H1gGGHonKEXWBuiHriyzoMJtEXYB7HHa7x",
+   "replaced_by_hotkey": "5Hp6uMsya9ZiwhQUbnNFppTg4cwzMAE5zHomMMKuswrzm6BG",
+   "block_number": 9658767,
+   "observed_at": "2026-12-05T22:23:12.001Z",
+   "tenure_blocks": 253768
+  },
+  {
+   "uid": 19,
+   "hotkey": "5CfGwviqomPqpat4dpb3C9AhJchp9B6Y26xCY2pC7megHgN4",
+   "replaced_by_hotkey": "5HTpwX9GQjrtW3nZE6zztY6shJgAPhJLvMxfh12n5YRDGi9G",
+   "block_number": 9655628,
+   "observed_at": "2026-12-05T11:55:24.000Z",
+   "tenure_blocks": 250953
+  },
+  {
+   "uid": 11,
+   "hotkey": "5DVGmP3J88qvQJTyLG7rLn5woGLP2zCKdWnxuDYvjfxPoj4i",
+   "replaced_by_hotkey": "5CLieonW9Vu5e3cCsAULwMqmFZhgodRbYNBg3gN9oLxeT9Qg",
+   "block_number": 9655625,
+   "observed_at": "2026-12-05T11:54:48.000Z",
+   "tenure_blocks": 252919
+  },
+  {
+   "uid": 71,
+   "hotkey": "5HHGUz1g6ing72gHZZ8TgcjkS9Uqax23BYrwm6GuVUFoMmuM",
+   "replaced_by_hotkey": "5Et1WV5U7eq3h7Fj1sZrZKTbVAke9LyEZvMgc8w7meMBRTs3",
+   "block_number": 9655622,
+   "observed_at": "2026-12-05T11:54:12.000Z",
+   "tenure_blocks": 255939
+  },
+  {
+   "uid": 251,
+   "hotkey": "5DZGr42rcJMz97YQsULJGy2EszSq7uBMuMuNL18DqJEmBHTg",
+   "replaced_by_hotkey": "5GzyfYFy4rG63vB33qSk3LZMxepQQHehynQpGELSh3tj89su",
+   "block_number": 9655619,
+   "observed_at": "2026-12-05T11:53:36.000Z",
+   "tenure_blocks": 257018
+  },
+  {
+   "uid": 238,
+   "hotkey": "5DHsoxEh8sNaA9x598aTrnN6LsnD5MF5ZoonEDgC9aEjVhbc",
+   "replaced_by_hotkey": "5H93TNhQ1PPTrg3hcyM9RMgNqZTZjECHjMWuoYJB6UyE8T5q",
+   "block_number": 9655616,
+   "observed_at": "2026-12-05T11:53:00.000Z",
+   "tenure_blocks": 259443
+  },
+  {
+   "uid": 133,
+   "hotkey": "5FW8jwpvhEWAt7zov6cQ1ownL3XUWuiHBrkmW3EJE63dhQ1q",
+   "replaced_by_hotkey": "5F1hcn5ybaPADkKmwNgMywZY7nWRe4gjRhCYww4LEvUrDJqw",
+   "block_number": 9655613,
+   "observed_at": "2026-12-05T11:52:24.000Z",
+   "tenure_blocks": 260587
+  },
+  {
+   "uid": 128,
+   "hotkey": "5HNps9TF7T6Z5n3i1YPh5fUMznhu9xyu2nst7exfD9Ew19db",
+   "replaced_by_hotkey": "5CQCpuUTEuNNiUkwbzCoYuMtD4R6mMmD98Ke7BA2ieYNH98F",
+   "block_number": 9655610,
+   "observed_at": "2026-12-05T11:51:48.000Z",
+   "tenure_blocks": 260772
+  },
+  {
+   "uid": 178,
+   "hotkey": "5Gumpqx57gFW7zd3Kg7Xrsn1fX7EMEeV1T6uGmDUJLF8Tnbf",
+   "replaced_by_hotkey": "5DL8jmrYG94EWkey5G9q1G1HaBi8NoeSuZTKxxmA4ncZqZPC",
+   "block_number": 9655607,
+   "observed_at": "2026-12-05T11:51:12.000Z",
+   "tenure_blocks": 263006
+  },
+  {
+   "uid": 122,
+   "hotkey": "5C7wU2TS659VGnoyTzHev5DCUU4WJ9TDjttX9SinUGNvN7vD",
+   "replaced_by_hotkey": "5FeJsCx645dkukNxaLeyBHVNuFsTZV6aVfLzPGhyACduEs8h",
+   "block_number": 9649879,
+   "observed_at": "2026-12-04T16:45:24.000Z",
+   "tenure_blocks": 257298
+  },
+  {
+   "uid": 219,
+   "hotkey": "5GNJr9NfE9e9SeseJxrFDSYvM4H9TgzJUpggmWVwtRZm7r3W",
+   "replaced_by_hotkey": "5CyAzmLoiArtoaGTKZyzJcSJtjLLVHPwbDoa8uExFuJF1Hu9",
+   "block_number": 9649865,
+   "observed_at": "2026-12-04T16:42:36.000Z",
+   "tenure_blocks": 257374
+  },
+  {
+   "uid": 176,
+   "hotkey": "5H6J4tyg5JbrHv8QmKvuxyrJnyCDtRfXb4EV2ny1W7ke3EiV",
+   "replaced_by_hotkey": "5ELp6rx2UYw2ETHuuzMJzz5rF1Hc8133bJGexGKRUyZNeJYV",
+   "block_number": 9649850,
+   "observed_at": "2026-12-04T16:39:36.000Z",
+   "tenure_blocks": 257364
+  },
+  {
+   "uid": 143,
+   "hotkey": "5F6S91jxNNCae4qDe7NC4cVnujZKrgbSCDz6jynTBRG52vyA",
+   "replaced_by_hotkey": "5DLWznSWA1cUVSnWwBzH18EjnkHkBK4XuVUiiioWkJwnBnsD",
+   "block_number": 9648802,
+   "observed_at": "2026-12-04T13:10:00.000Z",
+   "tenure_blocks": 257535
+  }
+ ]
+}
